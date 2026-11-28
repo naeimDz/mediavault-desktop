@@ -25,8 +25,10 @@ import {
 import { DownloadPreset } from "./lib/presets";
 import { TRANSLATIONS } from "./lib/i18n";
 import {
+  AppUpdateInfo,
   autoUpdateEngineIfStale,
   cancelDownload,
+  checkAppUpdate,
   clearDownloadHistory,
   downloadMedia,
   getAppState,
@@ -35,11 +37,13 @@ import {
   openDownloadFolder,
   openFileDirect,
   openFileInFolder,
+  openReleasesPage,
   removeHistoryItem,
   updateEngine,
   updateUserSettings,
 } from "./lib/api";
 import { AppViewMode, EngineStatusBar } from "./components/EngineStatusBar";
+import { UpdateBanner } from "./components/UpdateBanner";
 import { PreferencesView, QuickToolbar } from "./components/PlatformOptions";
 import { ActiveQueue } from "./components/ActiveQueue";
 import { HistoryPanel } from "./components/HistoryPanel";
@@ -87,6 +91,7 @@ export const App: React.FC = () => {
   });
 
   const [queue, setQueue] = useState<ActiveQueueItem[]>([]);
+  const [appUpdate, setAppUpdate] = useState<AppUpdateInfo | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [settings, setSettings] = useState<UserSettings>({
     downloadDir: "Downloads/MediaVault",
@@ -169,6 +174,11 @@ export const App: React.FC = () => {
       } finally {
         setEngineLoading(false);
       }
+
+      // Non-blocking: tell the user when a newer MediaVault release exists
+      checkAppUpdate().then((info) => {
+        if (info) setAppUpdate(info);
+      });
 
       unlisten = await onDownloadProgress((ev) => {
         setQueue((prev) =>
@@ -423,6 +433,15 @@ export const App: React.FC = () => {
         onUpdateEngine={handleUpdateEngine}
         onOpenDownloads={() => openDownloadFolder()}
       />
+
+      {appUpdate && (
+        <UpdateBanner
+          lang={lang}
+          info={appUpdate}
+          onUpdate={() => openReleasesPage()}
+          onDismiss={() => setAppUpdate(null)}
+        />
+      )}
 
       <main
         className="main-content"

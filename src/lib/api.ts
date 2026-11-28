@@ -159,6 +159,27 @@ export async function openDownloadFolder(): Promise<void> {
   }
 }
 
+export interface AppUpdateInfo {
+  currentVersion: string;
+  latestVersion: string;
+}
+
+/** Resolves to update info when a newer release exists, otherwise null. Never throws. */
+export async function checkAppUpdate(): Promise<AppUpdateInfo | null> {
+  if (!isTauriRuntime()) return null;
+  try {
+    return await invoke<AppUpdateInfo | null>("check_app_update");
+  } catch {
+    return null; // offline / rate-limited: stay silent
+  }
+}
+
+export async function openReleasesPage(): Promise<void> {
+  if (isTauriRuntime()) {
+    return invoke("open_releases_page");
+  }
+}
+
 export async function onDownloadProgress(
   handler: (event: DownloadProgressEvent) => void
 ): Promise<UnlistenFn> {

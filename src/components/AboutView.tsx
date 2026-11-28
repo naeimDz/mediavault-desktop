@@ -142,7 +142,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="about-hero-main">
           <div className="about-title-row">
             <h2>MediaVault Desktop</h2>
-            <span className="version-chip">v1.0.1 • MIT License</span>
+            <span className="version-chip">v1.0.2 • MIT License</span>
             <span className="version-chip chip-green">
               yt-dlp {toolchainStatus.ytdlpVersion ? `v${toolchainStatus.ytdlpVersion}` : "Ready"}
             </span>

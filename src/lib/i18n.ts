@@ -89,6 +89,9 @@ export interface UITranslations {
   audioFormatAndBitrateLabel: string;
   engineUpdateBtn: string;
   engineUpdatedMsg: string;
+  updateAvailable: string;
+  updateNowBtn: string;
+  updateDismissTooltip: string;
 }
 
 export const TRANSLATIONS: Record<AppLanguage, UITranslations> = {
@@ -188,6 +191,9 @@ export const TRANSLATIONS: Record<AppLanguage, UITranslations> = {
     audioFormatAndBitrateLabel: "صيغة وجودة الصوت الافتراضية",
     engineUpdateBtn: "تحديث المحرك",
     engineUpdatedMsg: "✓ محرك yt-dlp محدث لأحدث إصدار رسمي.",
+    updateAvailable: "يتوفر إصدار جديد من MediaVault",
+    updateNowBtn: "تحميل التحديث",
+    updateDismissTooltip: "لاحقاً",
   },
   en: {
     brandSubtitle: "by Naeim",
@@ -285,5 +291,8 @@ export const TRANSLATIONS: Record<AppLanguage, UITranslations> = {
     audioFormatAndBitrateLabel: "Default Audio Format & Bitrate",
     engineUpdateBtn: "Update Engine",
     engineUpdatedMsg: "✓ yt-dlp engine is up to date.",
+    updateAvailable: "A new version of MediaVault is available",
+    updateNowBtn: "Get the update",
+    updateDismissTooltip: "Later",
   },
 };

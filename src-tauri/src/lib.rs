@@ -2,6 +2,7 @@ pub mod engine;
 pub mod services;
 pub mod storage;
 pub mod toolchain;
+pub mod updater;
 
 use engine::{
     download_media_via_ytdlp, DownloadCancelRegistry, DownloadFinishedResult, MediaDownloadRequest,
@@ -230,6 +231,33 @@ fn open_download_folder(state: State<'_, AppState>) -> Result<(), String> {
     Ok(())
 }
 
+#[tauri::command]
+async fn check_app_update() -> Result<Option<updater::AppUpdateInfo>, String> {
+    updater::check_for_app_update().await
+}
+
+/// Opens the official Releases page only (no caller-supplied URL).
+#[tauri::command]
+fn open_releases_page() -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        Command::new("explorer.exe")
+            .arg(updater::RELEASES_PAGE)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        Command::new("xdg-open")
+            .arg(updater::RELEASES_PAGE)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let initial_persistent = load_state();
@@ -253,6 +281,8 @@ pub fn run() {
             open_file_in_folder,
             open_file_direct,
             open_download_folder,
+            check_app_update,
+            open_releases_page,
         ])
         .run(tauri::generate_context!())
         .expect("error while running MediaVault Desktop");
