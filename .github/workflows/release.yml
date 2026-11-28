@@ -50,13 +50,19 @@ jobs:
           Invoke-WebRequest -Uri "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip" -OutFile $denoZip
           Expand-Archive -Path $denoZip -DestinationPath "$binDir" -Force
 
+          Write-Host "Configuring Tauri bundle resources for release..."
+          $confPath = (Resolve-Path "src-tauri/tauri.conf.json").Path
+          $conf = Get-Content $confPath -Raw | ConvertFrom-Json
+          $conf.bundle | Add-Member -MemberType NoteProperty -Name "resources" -Value @("binaries/*.exe") -Force
+          [System.IO.File]::WriteAllText($confPath, ($conf | ConvertTo-Json -Depth 10))
+
       - name: Install frontend dependencies
         run: npm install
 
-      - name: Run Rust unit tests & frontend typecheck
+      - name: Build frontend & run Rust unit tests
         run: |
-          cargo test --manifest-path src-tauri/Cargo.toml
           npm run build
+          cargo test --manifest-path src-tauri/Cargo.toml
 
       - name: Build Tauri Desktop App (NSIS Setup.exe & MSI)
         uses: tauri-apps/tauri-action@v0
@@ -67,11 +73,11 @@ jobs:
           releaseName: "MediaVault Desktop v__VERSION__"
           releaseBody: |
             ## MediaVault Desktop v__VERSION__ (Windows)
-            Standalone, ad-free desktop media downloader for **YouTube (4K/8K), TikTok (No Watermark), Instagram, Twitter/X, and 1,000+ platforms**.
+            Standalone, ad-free desktop media downloader for **YouTube (4K/8K), TikTok (No Watermark), Instagram, Twitter/X, Facebook, and 1,000+ platforms**.
 
             ### Downloads for Non-Technical Users
-            - **`MediaVault_x64-setup.exe`** *(Recommended)*: One-click Windows installer.
-            - **`MediaVault_x64_en-US.msi`**: Windows MSI package.
+            - **`MediaVault___VERSION___x64-setup.exe`** *(Recommended)*: One-click Windows installer (includes FFmpeg + Deno).
+            - **`MediaVault___VERSION___x64_en-US.msi`**: Windows MSI package.
 
             > **Note on Windows Defender SmartScreen:** If Windows shows a blue *"Windows protected your PC"* prompt on first launch, click **More info** -> **Run anyway**.
           releaseDraft: false
