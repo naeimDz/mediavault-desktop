@@ -1,6 +1,6 @@
 [package]
 name = "mediavault-desktop"
-version = "1.0.0"
+version = "1.0.1"
 description = "MediaVault Desktop — Standalone Media Downloader powered by Tauri v2, yt-dlp, and FFmpeg"
 authors = ["Naeim"]
 license = "MIT"

@@ -103,7 +103,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
 
       {filtered.length === 0 ? (
         <div className="empty-history">
-          <p>{t.emptyHistory}</p>
+          <p>{history.length === 0 ? t.emptyHistoryInitial : t.emptyHistoryFiltered}</p>
         </div>
       ) : (
         <div className="history-list">

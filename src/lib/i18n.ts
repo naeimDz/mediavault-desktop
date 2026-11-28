@@ -60,6 +60,8 @@ export interface UITranslations {
   filterAll: string;
   clearHistoryBtn: string;
   emptyHistory: string;
+  emptyHistoryInitial: string;
+  emptyHistoryFiltered: string;
   copyUrlTooltip: string;
   deleteHistoryTooltip: string;
   prefsTitle: string;
@@ -150,7 +152,9 @@ export const TRANSLATIONS: Record<AppLanguage, UITranslations> = {
     searchPlaceholder: "ابحث في اسم الملف أو الرابط...",
     filterAll: "الكل",
     clearHistoryBtn: "مسح السجل",
-    emptyHistory: "لا توجد ملفات محملة في السجل تطابق البحث الحالي.",
+    emptyHistory: "لا توجد تنزيلات بعد، الصق رابطاً للبدء",
+    emptyHistoryInitial: "لا توجد تنزيلات بعد، الصق رابطاً للبدء",
+    emptyHistoryFiltered: "لا توجد ملفات محملة تطابق البحث الحالي.",
     copyUrlTooltip: "نسخ الرابط الأصلي",
     deleteHistoryTooltip: "حذف من السجل",
     prefsTitle: "الإعدادات الافتراضية",
@@ -245,7 +249,9 @@ export const TRANSLATIONS: Record<AppLanguage, UITranslations> = {
     searchPlaceholder: "Search filename or URL...",
     filterAll: "All",
     clearHistoryBtn: "Clear History",
-    emptyHistory: "No downloaded files match your current filter.",
+    emptyHistory: "No downloads yet. Paste a link to get started.",
+    emptyHistoryInitial: "No downloads yet. Paste a link to get started.",
+    emptyHistoryFiltered: "No downloaded files match your current search.",
     copyUrlTooltip: "Copy original URL",
     deleteHistoryTooltip: "Remove from history",
     prefsTitle: "Default Settings",

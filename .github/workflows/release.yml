@@ -80,6 +80,12 @@ jobs:
           if (-not $nsis -or -not $msi) {
             throw "Expected NSIS or MSI installer missing in bundle output."
           }
+          $shaNsis = (Get-FileHash -Path $nsis.FullName -Algorithm SHA256).Hash.ToLower()
+          $shaMsi = (Get-FileHash -Path $msi.FullName -Algorithm SHA256).Hash.ToLower()
+          $checksumsContent = "$shaNsis  $($nsis.Name)`n$shaMsi  $($msi.Name)"
+          $checksumsFile = Join-Path $env:TEMP "SHA256SUMS.txt"
+          [System.IO.File]::WriteAllText($checksumsFile, $checksumsContent)
+
           $notes = @(
             "## MediaVault Desktop v$ver (Windows)"
             "Standalone, ad-free desktop media downloader for **YouTube (4K/8K), TikTok (No Watermark), Instagram, Twitter/X, Facebook, and 1,000+ platforms**."
@@ -87,6 +93,13 @@ jobs:
             "### Downloads for Non-Technical Users"
             "- **$($nsis.Name)** *(Recommended)*: One-click Windows installer (includes FFmpeg + Deno + yt-dlp)."
             "- **$($msi.Name)**: Windows MSI package."
+            "- **SHA256SUMS.txt**: Cryptographic checksums for binary integrity verification."
+            ""
+            "### SHA-256 Checksums"
+            "````text"
+            "$shaNsis  $($nsis.Name)"
+            "$shaMsi  $($msi.Name)"
+            "````"
             ""
             "> **Note on Windows Defender SmartScreen:** If Windows shows a blue *Windows protected your PC* prompt on first launch, click **More info** -> **Run anyway**."
           ) -join "`n"
@@ -94,7 +107,7 @@ jobs:
           [System.IO.File]::WriteAllText($notesFile, $notes)
           gh release view $tag 2>&1 | Out-Null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag $nsis.FullName $msi.FullName --clobber
+            gh release upload $tag $nsis.FullName $msi.FullName $checksumsFile --clobber
           } else {
-            gh release create $tag $nsis.FullName $msi.FullName --title "MediaVault Desktop v$ver" --notes-file $notesFile
+            gh release create $tag $nsis.FullName $msi.FullName $checksumsFile --title "MediaVault Desktop v$ver" --notes-file $notesFile
           }
