@@ -24,6 +24,25 @@
 
 ---
 
+## 📸 Screenshots / لقطات من التطبيق
+
+<p align="center">
+  <img src="./docs/downloads.png" alt="Active download queue and history" width="860" />
+  <br/><sub><b>Downloads & History</b> — live progress, presets, clip trimming / التحميل والسجل</sub>
+</p>
+
+<p align="center">
+  <img src="./docs/settings.png" alt="Default settings" width="860" />
+  <br/><sub><b>Default Settings</b> — set once, applied to every download / الإعدادات الافتراضية</sub>
+</p>
+
+<p align="center">
+  <img src="./docs/about.png" alt="Features overview" width="860" />
+  <br/><sub><b>Features</b> — quality, formats & one-click updates / الميزات</sub>
+</p>
+
+---
+
 ## ✨ Key Features / أبرز المميزات
 
 | Feature (English) | الميزة (بالعربية) |

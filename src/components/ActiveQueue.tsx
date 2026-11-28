@@ -241,11 +241,11 @@ export const ActiveQueue: React.FC<ActiveQueueProps> = ({
                           ? t.statusMerging
                           : item.stage === "processing"
                           ? t.statusProcessing
-                          : `${t.statusDownloading} ${formatBytes(item.downloadedBytes)}${
+                          : `${t.statusDownloading} \u2066${formatBytes(item.downloadedBytes)}${
                               item.totalBytes
                                 ? ` ${t.statusOf}${formatBytes(item.totalBytes)}`
                                 : ""
-                            }${percent !== null ? ` (${percent}%)` : ""}`}
+                            }${percent !== null ? ` (${percent}%)` : ""}\u2069`}
                       </span>
                     </>
                   )}
@@ -268,7 +268,7 @@ export const ActiveQueue: React.FC<ActiveQueueProps> = ({
                 </div>
 
                 {item.status === "downloading" && item.speedBps > 0 && (
-                  <span className="queue-speed">
+                  <span className="queue-speed" dir="ltr">
                     {formatBytes(item.speedBps)}/s
                   </span>
                 )}

@@ -44,7 +44,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 28px;
-  background: rgba(18, 22, 33, 0.95);
+  background: rgb(18, 22, 33);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
@@ -889,6 +889,10 @@ body {
 }
 
 .spec-list code {
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+  white-space: nowrap;
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   padding: 1px 6px;

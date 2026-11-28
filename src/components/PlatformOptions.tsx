@@ -575,9 +575,9 @@ export const PreferencesView: React.FC<PreferencesViewProps> = ({
                   })
                 }
               >
-                <option value="320">320 kbps</option>
-                <option value="256">256 kbps</option>
-                <option value="128">128 kbps</option>
+                <option value="320">{"\u2066320 kbps\u2069"}</option>
+                <option value="256">{"\u2066256 kbps\u2069"}</option>
+                <option value="128">{"\u2066128 kbps\u2069"}</option>
               </select>
             </div>
           </div>
