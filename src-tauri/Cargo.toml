@@ -1,0 +1,25 @@
+[package]
+name = "mediavault-desktop"
+version = "1.0.0"
+description = "MediaVault Desktop — Standalone Media Downloader powered by Tauri v2, yt-dlp, and FFmpeg"
+authors = ["Naeim"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "mediavault_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+reqwest = { version = "0.12", features = ["json", "stream"] }
+futures-util = "0.3"
+dirs = "5.0"
+sha2 = "0.10"

@@ -1,0 +1,11 @@
+name: "Feature Request / اقتراح ميزة"
+description: "Suggest an improvement or new feature — اقترح ميزة أو تحسيناً جديداً"
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Describe your idea / صف فكرتك"
+      description: "What would make MediaVault Desktop easier or more useful for you?"
+    validations:
+      required: true
