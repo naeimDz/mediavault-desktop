@@ -17,3 +17,5 @@ src-tauri/binaries/deno*
 .DS_Store
 Thumbs.db
 .private/
+*PRIVATE*
+*.private.md
