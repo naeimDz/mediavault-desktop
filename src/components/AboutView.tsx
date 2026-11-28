@@ -152,17 +152,13 @@ export const AboutView: React.FC<AboutViewProps> = ({
           </div>
           {isAr ? (
             <p>
-              تطبيق سطح مكتب مستقل وخفيف مبني بـ <strong>Tauri v2 (Rust)</strong> مع محرك{" "}
-              <strong>yt-dlp + FFmpeg</strong> المدمج. يعمل محلياً بنسبة 100% على جهازك بدون{" "}
-              <code>Node.js</code> وبدون خوادم وسيطة، ويدعم تحميل وقص الفيديو والصوت من{" "}
-              <strong>أكثر من 1000 منصة</strong> مع تحديث ذاتي بضغطة زر.
+              تطبيق سطح مكتب سريع وخفيف يعمل بالكامل على جهازك بخصوصية تامة، دون إعلانات أو خوادم خارجية. حمّل وقصّ الفيديو والصوت بأعلى جودة من أكثر من 1000 منصة بضغطة زر.
             </p>
           ) : (
             <p>
-              A lightweight, 100% standalone desktop media downloader built with{" "}
-              <strong>Tauri v2 (Rust)</strong> and powered by <strong>yt-dlp + FFmpeg</strong>.
-              Runs locally on your machine with zero trackers, zero ads, and supports downloading
-              and trimming media from <strong>1,000+ platforms</strong> with 1-click engine updates.
+              A fast, lightweight desktop app running entirely on your machine with total privacy,
+              zero ads, and no external servers. Download and clip high-quality video and audio
+              from 1,000+ platforms with one click.
             </p>
           )}
         </div>
@@ -171,11 +167,11 @@ export const AboutView: React.FC<AboutViewProps> = ({
           <div className="pillar-box">
             <ShieldCheck size={18} className="accent-icon" />
             <div>
-              <strong>{isAr ? "مستقل وخفيف 100%" : "100% Standalone & Private"}</strong>
+              <strong>{isAr ? "سريع وخاص 100%" : "100% Fast & Private"}</strong>
               <span>
                 {isAr
-                  ? "نواة Rust أصلية خفيفة بدون إعلانات أو تتبع أو خادم وسيط"
-                  : "Native Rust core with zero trackers, zero ads, and direct connection"}
+                  ? "يعمل على جهازك مباشرة دون إعلانات أو تتبع أو استهلاك لموارد الجهاز"
+                  : "Runs directly on your device with zero ads, tracking, or resource drain"}
               </span>
             </div>
           </div>
@@ -183,12 +179,12 @@ export const AboutView: React.FC<AboutViewProps> = ({
             <Scissors size={18} className="accent-icon" />
             <div>
               <strong>
-                {isAr ? "قص الفيديو قبل التحميل ✂️" : "Time-Range Clip Trimming ✂️"}
+                {isAr ? "قص الفيديو قبل التحميل" : "Clip Video Before Download"}
               </strong>
               <span>
                 {isAr
                   ? "حمّل الجزء الذي تحتاجه فقط (من الدقيقة X إلى الدقيقة Y) في ثوانٍ"
-                  : "Download only the exact timestamp range you need without fetching the whole file"}
+                  : "Download only the exact segment you need (from min X to min Y) in seconds"}
               </span>
             </div>
           </div>
@@ -196,12 +192,12 @@ export const AboutView: React.FC<AboutViewProps> = ({
             <Cpu size={18} className="accent-icon" />
             <div>
               <strong>
-                {isAr ? "تحديث ذاتي للمحرك بضغطة زر" : "1-Click Self-Updating Engine"}
+                {isAr ? "تحديث فوري بضغطة زر" : "1-Click Instant Update"}
               </strong>
               <span>
                 {isAr
-                  ? "زر تحديث المحرك يضمن مواكبة تغييرات يوتيوب وتيك توك دائماً"
-                  : "Keep up with YouTube & TikTok changes anytime with built-in yt-dlp updater"}
+                  ? "يواكب تغييرات يوتيوب وتيك توك باستمرار لضمان استمرار التحميل دون انقطاع"
+                  : "Adapts to YouTube & TikTok platform changes continuously to ensure uninterrupted downloads"}
               </span>
             </div>
           </div>
@@ -213,7 +209,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="spec-card">
           <h3>
             <Film size={16} />
-            <span>{isAr ? "صيغ وكودك ودقات الفيديو" : "Video Formats, Codecs & Resolutions"}</span>
+            <span>{isAr ? "الجودة وصيغ الفيديو" : "Video Quality & Formats"}</span>
           </h3>
           <ul className="spec-list">
             <li>
@@ -236,7 +232,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               {isAr ? "لدقات 2K و 4K و 8K HDR في يوتيوب." : "For 2K, 4K & 8K HDR streams on YouTube."}
             </li>
             <li>
-              <strong>{isAr ? "الحاويات (Containers):" : "Containers:"}</strong>{" "}
+              <strong>{isAr ? "صيغ الحفظ:" : "File Containers:"}</strong>{" "}
               <code>MP4</code> • <code>MKV</code> • <code>WEBM</code>
             </li>
           </ul>
@@ -245,7 +241,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
         <div className="spec-card">
           <h3>
             <Music size={16} />
-            <span>{isAr ? "صيغ الصوت والميزات المتقدمة" : "Audio Formats & Pro Features"}</span>
+            <span>{isAr ? "جودة الصوت والخصائص المتقدمة" : "Audio Quality & Pro Features"}</span>
           </h3>
           <ul className="spec-list">
             <li>
@@ -253,7 +249,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               <code>Best (M4A / OPUS Raw)</code> • <code>WAV</code> • <code>OPUS</code>
             </li>
             <li>
-              <strong>{isAr ? "معدلات البت (Bitrates):" : "Bitrates:"}</strong>{" "}
+              <strong>{isAr ? "جودة الصوت:" : "Audio Quality & Bitrates:"}</strong>{" "}
               <code>320 kbps</code> • <code>256 kbps</code> • <code>128 kbps</code>
             </li>
             <li>
@@ -262,12 +258,12 @@ export const AboutView: React.FC<AboutViewProps> = ({
               <code>01:15 → 02:30</code>).
               <br />•{" "}
               {isAr
-                ? "تحميل قوائم التشغيل الكاملة أو التحميل الدفعي لعدة روابط."
+                ? "تحميل قوائم التشغيل الكاملة أو تحميل عدة روابط معاً."
                 : "Full playlist downloads & multi-URL batch mode."}
               <br />•{" "}
               {isAr
-                ? "دمج الترجمات والبيانات الوصفية تلقائياً عبر FFmpeg."
-                : "Automatic subtitle & metadata embedding via FFmpeg."}
+                ? "تضمين الترجمة وتفاصيل الفيديو تلقائياً."
+                : "Automatic subtitle & video details embedding."}
             </li>
           </ul>
         </div>
@@ -338,7 +334,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                 <th>{isAr ? "المنصة" : "Platform"}</th>
                 <th>{isAr ? "فيديو + صوت" : "Video + Audio"}</th>
                 <th>{isAr ? "صوت فقط" : "Audio Only"}</th>
-                <th>{isAr ? "قص مقطع ✂️" : "Trim Clip ✂️"}</th>
+                <th>{isAr ? "قص مقطع" : "Trim Clip"}</th>
                 <th>{isAr ? "الميزات والتفاصيل المدعومة" : "Supported Capabilities"}</th>
               </tr>
             </thead>
@@ -353,7 +349,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   </td>
                   <td className="center-cell">{srv.video ? "✅" : "➖"}</td>
                   <td className="center-cell">{srv.audio ? "✅" : "➖"}</td>
-                  <td className="center-cell">{srv.clip ? "✂️ ✅" : "➖"}</td>
+                  <td className="center-cell">{srv.clip ? "✅" : "➖"}</td>
                   <td className="notes-cell">{isAr ? srv.notesAr : srv.notesEn}</td>
                 </tr>
               ))}

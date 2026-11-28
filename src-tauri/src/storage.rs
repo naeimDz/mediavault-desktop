@@ -102,7 +102,15 @@ pub fn get_state_file_path() -> PathBuf {
 pub fn load_state() -> AppPersistentState {
     let path = get_state_file_path();
     if let Ok(raw) = fs::read_to_string(&path) {
-        if let Ok(state) = serde_json::from_str::<AppPersistentState>(&raw) {
+        if let Ok(mut state) = serde_json::from_str::<AppPersistentState>(&raw) {
+            let mut changed = false;
+            if state.settings.download_dir.contains("CobaltStudio") {
+                state.settings.download_dir = state.settings.download_dir.replace("CobaltStudio", "MediaVault");
+                changed = true;
+            }
+            if changed {
+                let _ = save_state(&state);
+            }
             return state;
         }
     }

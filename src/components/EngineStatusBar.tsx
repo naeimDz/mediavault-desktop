@@ -86,16 +86,20 @@ export const EngineStatusBar: React.FC<EngineStatusBarProps> = ({
           }`}
           onClick={onUpdateEngine}
           disabled={loading}
-          title={t.engineUpdateTooltip}
+          title={
+            status.ytdlpInstalled
+              ? `yt-dlp ${status.ytdlpVersion ? `v${status.ytdlpVersion}` : ""}${
+                  status.ffmpegInstalled ? " • FFmpeg" : ""
+                }\n${t.engineUpdateTooltip}`
+              : t.engineUpdateTooltip
+          }
         >
           <span className="status-dot" />
           <span>
             {loading
               ? t.engineUpdating
               : status.ytdlpInstalled
-              ? `yt-dlp ${status.ytdlpVersion ? `v${status.ytdlpVersion}` : t.engineReady}${
-                  status.ffmpegInstalled ? " • FFmpeg" : ""
-                }`
+              ? t.engineUpdated
               : t.engineAutoInstall}
           </span>
           <RefreshCw size={13} className={loading ? "spin" : ""} />

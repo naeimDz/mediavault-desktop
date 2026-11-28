@@ -128,11 +128,17 @@ export const App: React.FC = () => {
     const init = async () => {
       try {
         const state = await getAppState();
+        const rawDir = state.settings.downloadDir || "Downloads/MediaVault";
+        const sanitizedDir = rawDir.replace(/CobaltStudio/gi, "MediaVault");
         const loadedSettings: UserSettings = {
           ...state.settings,
+          downloadDir: sanitizedDir,
           browserCookies: state.settings.browserCookies || "none",
           language: state.settings.language || "ar",
         };
+        if (rawDir !== sanitizedDir) {
+          updateUserSettings(loadedSettings).catch(() => {});
+        }
         setSettings(loadedSettings);
         setHistory(state.history);
         setOptions((prev) => ({
